@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q4. Remove Stored Data</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="box">
+    <h1>Q4. Remove Stored Data</h1>
+    <label for="username">Username</label>
+    <input type="text" id="username" placeholder="Enter a username">
+    <button class="secondary" id="saveBtn">Save Username</button>
+    <button class="danger" id="removeBtn">Remove</button>
+    <p class="output" id="storedUser"></p>
+    <p class="message" id="message"></p>
+    <a class="back" href="index.html">&larr; Back to all questions</a>
+  </div>
+
+  <script>
+    const input = document.getElementById("username");
+    const message = document.getElementById("message");
+    const storedUser = document.getElementById("storedUser");
+
+    function showUsername() {
+      const username = localStorage.getItem("username");
+      storedUser.textContent = username ? "Stored Username: " + username : "No username stored.";
+    }
+
+    document.getElementById("saveBtn").addEventListener("click", function () {
+      const username = input.value.trim();
+      if (username === "") {
+        message.textContent = "Please enter a username.";
+        message.className = "message error";
+        return;
+      }
+      localStorage.setItem("username", username);
+      message.textContent = "Username saved successfully!";
+      message.className = "message success";
+      input.value = "";
+      showUsername();
+    });
+
+    // removeItem() deletes only this key from localStorage
+    document.getElementById("removeBtn").addEventListener("click", function () {
+      localStorage.removeItem("username");
+      message.textContent = "Username removed successfully.";
+      message.className = "message success";
+      showUsername();
+    });
+
+    showUsername();
+  </script>
+</body>
+</html>

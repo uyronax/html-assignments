@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEase – Online Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo">🛍️ ShopEase</a>
+      <button class="cart-btn" id="cartBtn">
+        🛒 Cart <span class="cart-count" id="cartCount">0</span> <span id="cartTotal">$0.00</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="Search products by name...">
+      <select id="sortSelect">
+        <option value="featured">Sort by: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="name-asc">Name: A to Z</option>
+      </select>
+    </div>
+
+    <div class="categories" id="categories"></div>
+
+    <div class="status" id="status"></div>
+    <p class="showing" id="showing"></p>
+
+    <div class="product-grid" id="productGrid"></div>
+
+    <div class="load-more-wrap">
+      <button class="load-more hidden" id="loadMoreBtn">Load More</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    &copy; 2026 ShopEase. Product data from <a href="https://fakestoreapi.com" target="_blank" rel="noopener">Fake Store API</a>.
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="overlay hidden" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h2>Your Cart</h2>
+      <button class="close-btn" id="closeCart" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="drawer-footer">
+      <div class="summary">
+        <span>Items:</span> <strong id="drawerCount">0</strong>
+        <span>Total: <strong id="drawerTotal">$0.00</strong></span>
+      </div>
+      <button class="clear-btn" id="clearCart">Clear Cart</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q3. Save and Display Email</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="box">
+    <h1>Q3. Save and Display Email</h1>
+    <label for="email">Email Address</label>
+    <input type="email" id="email" placeholder="Enter your email">
+    <button id="saveBtn">Save</button>
+    <p class="message" id="message"></p>
+    <p class="output" id="storedEmail"></p>
+    <a class="back" href="index.html">&larr; Back to all questions</a>
+  </div>
+
+  <script>
+    const input = document.getElementById("email");
+    const message = document.getElementById("message");
+    const storedEmail = document.getElementById("storedEmail");
+
+    // Show the stored email (also runs on page load, so it survives a refresh)
+    function showEmail() {
+      const email = localStorage.getItem("email");
+      storedEmail.textContent = email ? "Stored Email: " + email : "No email stored yet.";
+    }
+
+    document.getElementById("saveBtn").addEventListener("click", function () {
+      const email = input.value.trim();
+      const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!pattern.test(email)) {
+        message.textContent = "Please enter a valid email address.";
+        message.className = "message error";
+        return;
+      }
+
+      localStorage.setItem("email", email);
+      message.textContent = "Email saved successfully!";
+      message.className = "message success";
+      input.value = "";
+      showEmail();
+    });
+
+    showEmail();
+  </script>
+</body>
+</html>

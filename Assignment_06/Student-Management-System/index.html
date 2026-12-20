@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Student Management System</h1>
+    <p>Manage student records using a Mock REST API (Fetch API + Async/Await)</p>
+  </header>
+
+  <div class="container">
+    <!-- ===== Add / Edit form ===== -->
+    <section class="panel form-panel">
+      <h2 id="formTitle">Add Student</h2>
+      <form id="studentForm" novalidate>
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="e.g. Rahul Sharma">
+        <small class="error" id="nameError"></small>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="e.g. rahul@gmail.com">
+        <small class="error" id="emailError"></small>
+
+        <label for="course">Course</label>
+        <input type="text" id="course" placeholder="e.g. JavaScript">
+        <small class="error" id="courseError"></small>
+
+        <label for="age">Age</label>
+        <input type="number" id="age" placeholder="16 to 60">
+        <small class="error" id="ageError"></small>
+
+        <div class="form-buttons">
+          <button type="submit" class="btn btn-primary" id="submitBtn">Add Student</button>
+          <button type="button" class="btn btn-grey hidden" id="cancelBtn">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== Student list ===== -->
+    <section class="panel list-panel">
+      <div class="list-header">
+        <h2>Students</h2>
+        <span class="badge">Total: <strong id="total">0</strong></span>
+      </div>
+
+      <div class="controls">
+        <input type="search" id="search" placeholder="Search by name or course...">
+        <select id="courseFilter">
+          <option value="">All Courses</option>
+        </select>
+        <select id="sortAge">
+          <option value="">Sort by Age</option>
+          <option value="asc">Age: Low to High</option>
+          <option value="desc">Age: High to Low</option>
+        </select>
+      </div>
+
+      <p class="message hidden" id="message"></p>
+
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>Age</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="studentTable"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

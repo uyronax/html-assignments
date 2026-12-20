@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q5. Save and Retrieve City Name</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="box">
+    <h1>Q5. Save and Retrieve City Name</h1>
+    <label for="city">City Name</label>
+    <input type="text" id="city" placeholder="Enter a city name">
+    <button class="secondary" id="saveBtn">Save City</button>
+    <button id="displayBtn">Display City</button>
+    <p class="message" id="message"></p>
+    <h2 class="output" id="output"></h2>
+    <a class="back" href="index.html">&larr; Back to all questions</a>
+  </div>
+
+  <script>
+    const input = document.getElementById("city");
+    const message = document.getElementById("message");
+    const output = document.getElementById("output");
+
+    document.getElementById("saveBtn").addEventListener("click", function () {
+      const city = input.value.trim();
+      if (city === "") {
+        message.textContent = "Please enter a city name.";
+        message.className = "message error";
+        return;
+      }
+      localStorage.setItem("city", city);
+      message.textContent = "City saved successfully!";
+      message.className = "message success";
+      input.value = "";
+    });
+
+    document.getElementById("displayBtn").addEventListener("click", function () {
+      const city = localStorage.getItem("city");
+      output.textContent = city ? "City: " + city : "No city saved yet.";
+    });
+  </script>
+</body>
+</html>

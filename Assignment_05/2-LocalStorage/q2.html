@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q2. Retrieve Student Name</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="box">
+    <h1>Q2. Retrieve Student Name</h1>
+    <p>Click Display to show the name saved in Q1.</p>
+    <br>
+    <button id="displayBtn">Display</button>
+    <h2 class="output" id="output"></h2>
+    <a class="back" href="index.html">&larr; Back to all questions</a>
+  </div>
+
+  <script>
+    document.getElementById("displayBtn").addEventListener("click", function () {
+      // Read the value saved in Q1
+      const name = localStorage.getItem("studentName");
+      const output = document.getElementById("output");
+
+      if (name) {
+        output.textContent = "Student Name: " + name;
+      } else {
+        output.textContent = "No student name found. Save one in Q1 first.";
+      }
+    });
+  </script>
+</body>
+</html>
