@@ -30,7 +30,18 @@ Some PDFs show only the finished pages, not the code. For those, the code was re
 - `Assignment_06/Student-Management-System/` (its mock API is a small Python server, `mock_server.py`)
 - `Assignment_07/ShopEase/`
 
-Image, video and audio files are not included, so pages that use them show empty boxes where the pictures were. ShopEase gets its product images from the API, so it shows them.
+## Images and media
+
+The images are cut out of the screenshots in each assignment's PDF, so they match what the finished pages looked like:
+
+- `Assignment_03/PS2-Movie-Layout/images/` – the six movie posters
+- `Assignment_03/PS4-Responsive-Footer/images/` – `lotus.png` logo and `india-flag.png` (the flag was redrawn because it is too small in the screenshot)
+- `Assignment_03/PS5-Tom-and-Jerry/images/` – `tom.png` and `jerry.png`, with transparent backgrounds
+- `Assignment_05/1-Product-Cards/images/` – the six product photos
+- `Assignment_05/3-College-Event-Registration/media/` – the event photo and the promo video's still frame
+- `Assignment_05/4-Travel-Destination-Portal/media/` – the four gallery photos and the video's still frame
+
+Because they come from screenshots, some images are lower resolution than the originals. The video and audio files (`promo.mp4`, `welcome.mp3`, `manali.mp4`, `audio-guide.mp3`) can't be recovered from a PDF and are not included. The video players show the still frame from the screenshot instead. ShopEase gets its product images from the API.
 
 ## Running a program
 
